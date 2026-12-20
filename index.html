@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4ead3">
+<title>饥困荒野图鉴 · 萌系冒险资料站</title>
+<style>
+:root{
+ --ink:#453b32;--muted:#827565;--paper:#fffaf0;--cream:#f4ead3;--line:#e7d8b9;
+ --orange:#e68b45;--green:#77966b;--red:#c86d5b;--shadow:0 10px 28px rgba(92,68,39,.10);
+}
+*{box-sizing:border-box} body{margin:0;background:#f7f0e2;color:var(--ink);font-family:ui-rounded,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+button,input{font:inherit} button{cursor:pointer}
+.page{max-width:1180px;margin:auto;padding:22px 22px 56px}
+.hero{position:relative;overflow:hidden;border:2px solid #e6d2aa;border-radius:28px;padding:30px 34px;background:linear-gradient(120deg,#fbe8bd,#f6d9a8 58%,#e8e5bb);box-shadow:var(--shadow)}
+.hero:after{content:"☁️　🌿　✦";position:absolute;right:25px;bottom:12px;font-size:35px;opacity:.65;letter-spacing:8px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:1}
+.brand{font-size:13px;font-weight:800;letter-spacing:2px;color:#826743}
+.pill{background:#fff8e8;border:1px solid #e7d4ad;border-radius:99px;padding:7px 12px;font-size:12px;color:#806c50}
+h1{font-size:clamp(30px,5vw,48px);margin:22px 0 8px;line-height:1.12;letter-spacing:1px}
+.hero p{margin:0;color:#78664e;max-width:570px;line-height:1.7}
+.hero-bottom{display:flex;align-items:center;gap:10px;margin-top:22px;flex-wrap:wrap}
+.search-wrap{display:flex;align-items:center;gap:9px;background:#fffdf7;border:1px solid #e8d9bc;border-radius:15px;padding:0 14px;max-width:520px;flex:1;min-width:220px;height:48px}
+.search-wrap input{border:0;outline:0;background:transparent;width:100%;color:var(--ink)}
+.search-wrap input::placeholder{color:#ad9d86}
+.stats{display:flex;gap:9px;flex-wrap:wrap}
+.stat{background:#fff8e9;border:1px solid #ead8b8;border-radius:13px;padding:9px 12px;font-size:12px;color:#7a694f}
+.stat b{font-size:16px;color:#4c4338;margin-right:4px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:30px 2px 14px}
+.section-head h2{font-size:21px;margin:0}
+.section-head p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 13px}
+.tab,.filter{border:1px solid var(--line);background:#fffaf0;color:#756650;border-radius:99px;padding:9px 14px;font-size:13px;transition:.15s}
+.tab.active,.filter.active{background:#6f8b62;color:white;border-color:#6f8b62}
+.filters{display:flex;gap:7px;overflow-x:auto;padding:2px 0 9px;scrollbar-width:thin}
+.filter{white-space:nowrap;padding:8px 13px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card{border:1px solid #e8dcc4;background:#fffaf1;border-radius:19px;padding:14px;text-align:left;color:inherit;box-shadow:0 4px 12px rgba(90,66,39,.045);transition:transform .16s,box-shadow .16s;min-width:0}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.card-top{display:flex;justify-content:space-between;align-items:center}
+.iconbox{height:76px;width:76px;border-radius:20px;background:#f3e7cb;display:grid;place-items:center;font-size:42px;margin:10px auto 12px}
+.card h3{font-size:15px;margin:0 0 5px}
+.card p{font-size:12px;color:var(--muted);margin:0;line-height:1.5;min-height:36px}
+.tag{display:inline-block;border-radius:7px;background:#f1e8d5;color:#806d50;padding:4px 7px;font-size:10px}
+.star{border:0;background:transparent;color:#c4b69e;font-size:21px;line-height:1;padding:0 2px}
+.star.on{color:#e7a33f}
+.card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.open-label{font-size:11px;color:#8d9c73;font-weight:700}
+.empty{grid-column:1/-1;text-align:center;padding:44px 15px;background:#fffaf1;border:1px dashed #ddcba9;border-radius:18px;color:#897b68}
+.note{margin-top:22px;background:#fff5df;border:1px solid #ead9b6;border-radius:15px;padding:13px 15px;font-size:12px;line-height:1.65;color:#806e54}
+.footer{text-align:center;color:#a0927d;font-size:11px;margin-top:28px}
+.modal-backdrop{position:fixed;inset:0;background:rgba(48,39,29,.48);display:none;align-items:center;justify-content:center;padding:18px;z-index:10}
+.modal-backdrop.show{display:flex}
+.modal{width:min(560px,100%);max-height:90vh;overflow:auto;background:#fffaf0;border:2px solid #ead8b5;border-radius:24px;padding:22px;box-shadow:0 24px 70px rgba(0,0,0,.2);position:relative}
+.close{position:absolute;right:16px;top:14px;border:0;background:#f2e7d2;border-radius:50%;height:34px;width:34px;font-size:18px;color:#6b5d4b}
+.modal-art{height:116px;width:116px;border-radius:28px;background:#f2e6ca;display:grid;place-items:center;font-size:65px;margin:5px auto 15px}
+.modal h2{text-align:center;margin:0 0 5px}
+.modal .sub{text-align:center;color:#93836b;font-size:12px;margin-bottom:18px}
+.detail-block{background:#f8f0df;border:1px solid #eadfc8;border-radius:13px;padding:12px 14px;margin-top:10px}
+.detail-block h4{margin:0 0 5px;font-size:12px;color:#8b754e}
+.detail-block p{margin:0;font-size:13px;line-height:1.65;color:#5f5548}
+.modal-actions{display:flex;gap:9px;margin-top:15px}
+.primary,.secondary{border:0;border-radius:12px;padding:11px 14px;flex:1;font-weight:700}
+.primary{background:#78936b;color:white}.secondary{background:#eee3ce;color:#6d5e49}
+@media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.page{padding:12px 12px 38px}.hero{padding:22px 19px;border-radius:22px}.hero:after{font-size:24px;right:10px}.topline{align-items:flex-start}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:11px}.iconbox{height:68px;width:68px;font-size:37px}.section-head{margin-top:24px}.stats{width:100%}.stat{flex:1}.modal{padding:18px}}
+@media(max-width:360px){.grid{grid-template-columns:1fr 1fr}.card h3{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="page">
+ <header class="hero">
+  <div class="topline"><div class="brand">🌱 WILDERNESS COMPENDIUM</div><span class="pill">玩家自制 · 非官方</span></div>
+  <h1>饥困荒野<br>冒险图鉴</h1>
+  <p>出发前查一查，荒野里少走弯路。收集物品、认识生物、整理配方，把每一次冒险都记下来！</p>
+  <div class="hero-bottom">
+   <label class="search-wrap"><span>🔎</span><input id="search" placeholder="搜索物品名称、用途或获取方式…" autocomplete="off"></label>
+   <div class="stats"><div class="stat"><b id="totalCount">12</b>条资料</div><div class="stat"><b id="favCount">0</b>个收藏</div></div>
+  </div>
+ </header>
+
+ <div class="section-head"><div><h2>📚 探索图鉴</h2><p>点选卡片查看详细资料，星星可以加入收藏。</p></div></div>
+ <div class="tabs">
+  <button class="tab active" data-view="all">全部资料</button>
+  <button class="tab" data-view="favorites">⭐ 我的收藏</button>
+ </div>
+ <div class="filters" id="filters">
+  <button class="filter active" data-cat="全部">🌈 全部</button>
+  <button class="filter" data-cat="材料">🪵 材料</button>
+  <button class="filter" data-cat="工具">🪓 工具</button>
+  <button class="filter" data-cat="食物">🍓 食物</button>
+  <button class="filter" data-cat="装备">🛡️ 装备</button>
+  <button class="filter" data-cat="建筑">🔥 建筑</button>
+  <button class="filter" data-cat="生物">🐾 生物</button>
+ </div>
+ <div class="grid" id="grid"></div>
+ <div class="note">💡 <b>资料说明：</b>目前展示的是网站功能演示资料，不代表已完成手游版数据核实。正式版会逐条核对《饥困荒野》手游的名称、配方、数值与版本，并标注来源和更新时间。</div>
+ <div class="footer">Wilderness Compendium · 玩家自制资料整理项目<br>游戏名称及相关美术资产归其各自权利人所有。</div>
+</div>
+<div class="modal-backdrop" id="backdrop" role="dialog" aria-modal="true" aria-labelledby="modalName">
+ <div class="modal">
+  <button class="close" id="close" aria-label="关闭">×</button>
+  <div class="modal-art" id="modalIcon">🪵</div>
+  <h2 id="modalName">木头</h2><div class="sub" id="modalMeta">材料 · 普通</div>
+  <div class="detail-block"><h4>📖 资料介绍</h4><p id="modalDesc"></p></div>
+  <div class="detail-block"><h4>🧭 获取方式</h4><p id="modalGet"></p></div>
+  <div class="detail-block"><h4>🧰 制作配方 / 用途</h4><p id="modalRecipe"></p></div>
+  <div class="detail-block"><h4>📝 备注</h4><p id="modalNote"></p></div>
+  <div class="modal-actions"><button class="primary" id="modalFav">☆ 加入收藏</button><button class="secondary" id="modalDone">关闭资料</button></div>
+ </div>
+</div>
+<script>
+const items=[
+{id:"wood",name:"木头",cat:"材料",icon:"🪵",rarity:"常见",desc:"基础建造与制作材料，可用于多种生存工具和设施。",get:"演示资料：通过砍伐树木获取。",recipe:"可作为多种工具、建筑和燃料配方的基础材料。",note:"正式资料需核对手游当前版本。"},
+{id:"grass",name:"草",cat:"材料",icon:"🌾",rarity:"常见",desc:"常见植物材料，适合用于基础生存物品。",get:"演示资料：采集地面上的草丛。",recipe:"可用于绳索、火把等基础物品（配方待核实）。",note:"不同游戏版本的配方可能存在差异。"},
+{id:"stone",name:"石头",cat:"材料",icon:"🪨",rarity:"常见",desc:"基础矿物材料，常用于制作工具和建筑。",get:"演示资料：探索地面或开采岩石。",recipe:"可用于石制工具及部分建筑。",note:"具体来源和用途待手游版核实。"},
+{id:"flint",name:"燧石",cat:"材料",icon:"💎",rarity:"常见",desc:"用于制作部分基础工具的材料。",get:"演示资料：探索地面收集。",recipe:"可用于斧头、镐等工具配方（待核实）。",note:"演示条目，不作为准确攻略。"},
+{id:"axe",name:"斧头",cat:"工具",icon:"🪓",rarity:"基础工具",desc:"用于砍伐树木的工具。",get:"可通过制作系统制作；材料以游戏内配方为准。",recipe:"材料数量尚未核实，正式版将显示材料图标与数量。",note:"可扩展耐久度、攻击力和制作科技信息。"},
+{id:"pickaxe",name:"镐子",cat:"工具",icon:"⛏️",rarity:"基础工具",desc:"用于开采部分矿石或岩石的工具。",get:"可通过制作系统制作；材料以游戏内配方为准。",recipe:"材料数量尚未核实。",note:"正式版会加入可采集对象清单。"},
+{id:"torch",name:"火把",cat:"工具",icon:"🔦",rarity:"基础工具",desc:"便携式照明工具，适合夜间探索。",get:"可通过制作系统制作；具体配方待核实。",recipe:"正式版将列出材料、数量与制作栏位。",note:"建议正式版补充持续时间与使用限制。"},
+{id:"berries",name:"浆果",cat:"食物",icon:"🫐",rarity:"常见",desc:"可食用的基础食材，也可能用于其他料理。",get:"演示资料：采集浆果灌木。",recipe:"可直接食用或作为料理材料（手游版效果待核实）。",note:"营养数值不在本演示中填写，避免误导。"},
+{id:"carrot",name:"胡萝卜",cat:"食物",icon:"🥕",rarity:"常见",desc:"可食用的蔬菜类食材。",get:"演示资料：探索并采集。",recipe:"可作为料理材料；具体食谱待核实。",note:"正式版会补充饱食度、生命值等数据。"},
+{id:"armor",name:"护甲",cat:"装备",icon:"🛡️",rarity:"装备",desc:"用于降低冒险过程中受到的伤害。",get:"依具体护甲种类而定。",recipe:"不同护甲配方不同，正式版会拆分为独立条目。",note:"后续可加入防御比例、耐久和适用场景。"},
+{id:"campfire",name:"营火",cat:"建筑",icon:"🔥",rarity:"基础建筑",desc:"用于照明、保暖或烹饪的营地设施示例。",get:"通过制作系统放置；具体规则待手游版核实。",recipe:"正式版将列出材料清单和放置限制。",note:"可加入建筑范围与燃料机制说明。"},
+{id:"rabbit",name:"兔子",cat:"生物",icon:"🐇",rarity:"被动生物",desc:"荒野中的小型生物示例。",get:"在对应生态区域探索。",recipe:"非制作物品。",note:"正式版会补充行为、掉落物和出现区域。"}
+];
+const $=id=>document.getElementById(id);
+let category="全部",view="all",selected=null;
+let favorites=new Set(JSON.parse(localStorage.getItem("wild-favs")||"[]"));
+function saveFav(){localStorage.setItem("wild-favs",JSON.stringify([...favorites]));}
+function render(){
+ const q=$("search").value.trim().toLowerCase();
+ let list=items.filter(x=>(category==="全部"||x.cat===category)&&(view==="all"||favorites.has(x.id))&&(!q||[x.name,x.cat,x.desc,x.get,x.recipe].join(" ").toLowerCase().includes(q)));
+ $("grid").innerHTML=list.length?list.map(x=>`
+ <article class="card" data-id="${x.id}" tabindex="0" aria-label="查看${x.name}详情">
+  <div class="card-top"><span class="tag">${x.cat}</span><button class="star ${favorites.has(x.id)?"on":""}" data-fav="${x.id}" aria-label="收藏${x.name}">${favorites.has(x.id)?"★":"☆"}</button></div>
+  <div class="iconbox">${x.icon}</div><h3>${x.name}</h3><p>${x.desc}</p>
+  <div class="card-foot"><span class="tag">${x.rarity}</span><span class="open-label">查看详情 →</span></div>
+ </article>`).join(""):`<div class="empty">🍂 暂时没有找到资料。<br>试试其他关键词或分类吧！</div>`;
+ $("totalCount").textContent=items.length;$("favCount").textContent=favorites.size;
+}
+function openDetail(id){
+ selected=items.find(x=>x.id===id);if(!selected)return;
+ $("modalIcon").textContent=selected.icon;$("modalName").textContent=selected.name;
+ $("modalMeta").textContent=selected.cat+" · "+selected.rarity;
+ $("modalDesc").textContent=selected.desc;$("modalGet").textContent=selected.get;
+ $("modalRecipe").textContent=selected.recipe;$("modalNote").textContent=selected.note;
+ updateModalFav();$("backdrop").classList.add("show");
+}
+function updateModalFav(){if(selected)$("modalFav").textContent=favorites.has(selected.id)?"★ 已收藏（点击取消）":"☆ 加入收藏";}
+$("grid").addEventListener("click",e=>{
+ const fav=e.target.closest("[data-fav]");
+ if(fav){const id=fav.dataset.fav;favorites.has(id)?favorites.delete(id):favorites.add(id);saveFav();render();if(selected&&selected.id===id)updateModalFav();return;}
+ const card=e.target.closest("[data-id]");if(card)openDetail(card.dataset.id);
+});
+$("grid").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches(".card")){e.preventDefault();openDetail(e.target.dataset.id)}});
+$("filters").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;category=b.dataset.cat;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render();});
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{view=b.dataset.view;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));render();}));
+$("search").addEventListener("input",render);
+$("modalFav").addEventListener("click",()=>{if(!selected)return;favorites.has(selected.id)?favorites.delete(selected.id):favorites.add(selected.id);saveFav();render();updateModalFav();});
+function closeModal(){$("backdrop").classList.remove("show")}
+$("close").addEventListener("click",closeModal);$("modalDone").addEventListener("click",closeModal);
+$("backdrop").addEventListener("click",e=>{if(e.target===$("backdrop"))closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+render();
+</script>
+</body>
+</html>
