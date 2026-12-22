@@ -2,217 +2,97 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#d8aa78">
-<title>饥困荒野冒险图鉴 · 森林魔法手札</title>
+<meta name="theme-color" content="#8a5739">
+<title>饥困荒野冒险图鉴 · 收藏书签文字调整版 V3.4.1</title>
 <style>
-:root{
- --wood:#75452f;--wood2:#9a6240;--wood3:#bd8960;--ink:#4b3024;
- --paper:#f7e7c9;--paper2:#f1d7ad;--paper3:#e7c293;--cream:#fff3dc;
- --rose:#bd8290;--sage:#788b65;--sage2:#a8ad7b;--gold:#c89a4c;
- --line:#c99b6c;--shadow:0 12px 30px #58351f24;
-}
-*{box-sizing:border-box}
-body{margin:0;color:var(--ink);font-family:"Noto Serif SC","Songti SC","Microsoft YaHei",serif;
- background:radial-gradient(ellipse at 15% 10%,#f5e7cc 0,#e8d1ad 45%,#d7b58c 100%);min-height:100vh}
-button,input{font:inherit}button{cursor:pointer}
-.page{max-width:1500px;margin:0 auto;padding:24px;display:grid;grid-template-columns:255px minmax(0,1fr);gap:18px}
-.sidebar{position:sticky;top:20px;height:calc(100vh - 40px);min-height:620px;padding:18px 12px;
- background:linear-gradient(145deg,#d9b486,#c49365);color:#65432e;border:5px solid #a96f48;
- border-radius:18px 9px 9px 18px;box-shadow:inset -5px 0 0 #efcf9f,var(--shadow);display:flex;flex-direction:column;gap:18px}
-.brand{padding:9px 8px 17px;border-bottom:2px solid #9e6e4c55;text-align:center}
-.brand-mark{font-size:35px;filter:drop-shadow(1px 2px 1px #3b241a)}
-.brand h1{font-size:19px;line-height:1.4;margin:7px 0 3px;color:#563725}
-.brand small{font:10px Georgia,serif;letter-spacing:2px;color:#80583d}
-.nav-title{font-size:11px;color:#795137;letter-spacing:2px;margin:0 8px 7px}
-.nav{display:grid;gap:6px}
-.nav button{border:1px solid #b78359;border-right:0;border-radius:13px 5px 5px 13px;background:linear-gradient(90deg,#f4dfbd,#e8c99e);color:#67452e;text-align:left;padding:11px 12px;font-size:13px;box-shadow:inset 0 1px #fff8,0 2px 3px #68472a12}
-.nav button:hover,.nav button.active{background:linear-gradient(90deg,#fff0d2,#f0d3a8);color:#573622;border-color:#9d6945;transform:translateX(5px);box-shadow:inset 0 1px #fff,0 3px 7px #68472a20}
-.nav button span{display:inline-block;width:27px}
-.side-note{margin-top:auto;border-top:1px solid #9e6e4c55;padding:14px 8px 0;font-size:11px;line-height:1.8;color:#79583f}
-.main{min-width:0}
-.mobile-head{display:none}
-.topline{font-size:11px;color:#896448;margin:3px 4px 13px;letter-spacing:1px}
-.book{position:relative;background:linear-gradient(90deg,#e6c99e 0,#f8e9cc 2.2%,#f7e7c9 49.4%,#e9d0a9 50%,#f8e9cc 51%,#f7e7c9 100%);border:7px solid #a96f48;border-radius:20px 25px 25px 20px;
- box-shadow:inset 0 0 0 3px #f4dcb7,0 16px 38px #55351f30;overflow:hidden;min-height:calc(100vh - 72px)}
-.book:after{content:"";position:absolute;top:0;bottom:0;left:50%;width:18px;transform:translateX(-50%);pointer-events:none;opacity:.23;background:linear-gradient(90deg,transparent,#9b704b55,transparent);z-index:0}
-.book:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;
- background:repeating-linear-gradient(0deg,transparent 0 5px,#c18d5e0d 6px 7px)}
-.book-head{position:relative;padding:28px 34px 23px;background:linear-gradient(110deg,#f2d8ad,#f7e7c9 60%,#e9c99d);border-bottom:2px solid #c99565;z-index:1}
-.book-head:after{content:"✿";position:absolute;right:30px;top:17px;font-size:45px;color:#c18b69;opacity:.55}
-.kicker{font:10px Georgia,serif;letter-spacing:2.5px;color:#986b49}
-.book-head h2{font-size:clamp(27px,4vw,39px);margin:10px 0 7px;color:#573a2a;letter-spacing:2px}
-.book-head p{font-size:13px;line-height:1.8;margin:0;max-width:680px;color:#805d43}
-.search-row{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:17px;position:relative;z-index:1}
-.search{display:flex;align-items:center;gap:9px;min-width:220px;max-width:500px;flex:1;height:43px;padding:0 13px;
- background:#fff4df;border:1px solid #cda477;border-radius:7px;box-shadow:inset 0 2px 5px #8c5b3420}
-.search input{border:0;outline:0;background:transparent;width:100%;font-size:12px;color:var(--ink)}
-.search input::placeholder{color:#a18469}
-.stat{font-size:11px;background:#f9e9cb;border:1px solid #d1a578;border-radius:7px;padding:9px 11px;color:#80593e}
-.stat b{font-size:16px;color:#6e452e;margin-right:3px}
-.content{position:relative;padding:24px 30px 30px;z-index:1}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-bottom:14px}
-.section-head h3{font-size:20px;margin:0;color:#65442e}
-.section-head p{font-size:11px;color:#987457;margin:5px 0 0}
-.tools{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:15px}
-.tabs{display:flex;gap:5px}
-.tabs button{border:1px solid #cda477;background:#f8e8c9;color:#805a3d;border-radius:7px;padding:8px 12px;font-size:11px}
-.tabs button.active{background:#8a6041;color:#fff0d4;border-color:#75482f}
-.count{font-size:11px;color:#987457}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.card{position:relative;text-align:left;color:inherit;background:linear-gradient(145deg,#fff3df,#f0d9b5);
- border:2px solid #c89463;border-radius:18px;padding:13px;box-shadow:inset 0 0 0 2px #fff4df,0 4px 9px #68472a12;transition:.18s;min-width:0}
-.card:before{content:"";position:absolute;inset:5px;border:1px solid #dfbd91;border-radius:13px;pointer-events:none}
-.card:hover{transform:translateY(-3px);box-shadow:var(--shadow);background:#fff4df}
-.cardtop{position:relative;display:flex;justify-content:space-between;align-items:center}
-.tag{font-size:10px;padding:5px 9px;background:#e6d9b8;border-radius:8px;color:#77553a}
-.star{border:0;background:transparent;color:#b18a50;font-size:22px;padding:0 2px;line-height:1}
-.star.on{color:#c27d38}
-.item-art{position:relative;width:112px;height:104px;margin:8px auto 10px;display:grid;place-items:center;
- background:linear-gradient(145deg,#e7c79c,#f5e4c6);border:3px solid #bd8a5b;border-radius:20px;box-shadow:inset 0 0 0 2px #f9ebd1,0 4px 9px #76503324}
-.item-art img{max-width:76%;max-height:76%;object-fit:contain;image-rendering:auto;filter:drop-shadow(0 3px 2px #60452b22)}
-.item-art .fallback{font-family:system-ui;font-size:48px;filter:drop-shadow(0 2px 1px #8b603544)}
-.card h4{position:relative;font-size:16px;margin:0 0 5px;text-align:center;color:#5a3927}
-.card p{position:relative;font-size:11px;line-height:1.7;color:#87694e;margin:0;min-height:38px}
-.cardfoot{position:relative;display:flex;justify-content:space-between;align-items:center;margin-top:10px}
-.rarity{font-size:10px;color:#8b6948;background:#ead9b8;border-radius:4px;padding:4px 6px}
-.more{font-size:10px;color:#8b5639}
-.empty{grid-column:1/-1;text-align:center;padding:42px;background:#f9e9cb;border:1px dashed #c99b6c;border-radius:10px;color:#987457;font-size:13px}
-.note{margin-top:20px;padding:12px 15px;border:1px solid #d5ae81;background:#f4e2c2;border-radius:8px;font-size:11px;line-height:1.8;color:#87684b}
-.footer{text-align:center;padding:17px 5px 0;color:#a17d5c;font-size:10px;line-height:1.8}
-.backdrop{display:none;position:fixed;inset:0;z-index:20;background:#39291fb3;align-items:center;justify-content:center;padding:16px}
-.backdrop.show{display:flex}
-.modal{position:relative;width:min(700px,100%);max-height:92vh;overflow:auto;padding:25px;
- background:linear-gradient(135deg,#f9e9cb,#efd2a7);border:6px solid #b77f51;border-radius:22px;box-shadow:inset 0 0 0 3px #f8e7c8,0 20px 65px #20150f70}
-.modal:before{content:"✧　✿　✧";display:block;text-align:center;color:#b57e55;font-size:15px;letter-spacing:8px;margin-bottom:9px}
-.close{position:absolute;right:14px;top:13px;border:1px solid #c99b6c;background:#f8e8ca;color:#70472f;border-radius:50%;width:31px;height:31px}
-.modal-art{width:128px;height:120px;margin:0 auto 10px;display:grid;place-items:center;background:linear-gradient(145deg,#e7c79c,#f5e4c6);border:3px solid #bd8a5b;border-radius:22px;box-shadow:inset 0 0 0 2px #f9ebd1,0 4px 9px #76503324}
-.modal-art img{max-width:78%;max-height:78%;object-fit:contain}
-.modal-art .fallback{font:58px system-ui}
-.modal h2{text-align:center;margin:0;color:#5d3b28;font-size:24px}
-.meta{text-align:center;color:#9a7554;font-size:11px;margin:6px 0 18px}
-.detail{background:#f8e8ca;border:1px solid #d8b184;border-left:4px solid #9b6444;padding:11px 13px;margin-top:9px;border-radius:4px}
-.detail h5{font-size:12px;color:#8c5739;margin:0 0 5px}
-.detail p{font-size:12px;line-height:1.8;color:#674b35;margin:0;white-space:pre-wrap}
-.actions{display:flex;gap:9px;margin-top:15px}
-.actions button{flex:1;border:1px solid #a8754c;border-radius:6px;padding:11px;font-size:12px;font-weight:bold}
-.primary{background:#80543a;color:#fff0d5}.secondary{background:#f8e8ca;color:#795237}
-@media(max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.page{grid-template-columns:220px minmax(0,1fr);padding:15px;gap:12px}}
-@media(max-width:700px){
- .page{display:block;padding:10px}.sidebar{display:none}.mobile-head{display:flex;align-items:center;justify-content:space-between;margin:2px 4px 10px;color:#70482f}
- .mobile-head strong{font-size:12px;letter-spacing:1px}.mobile-head button{background:#f8e8ca;border:1px solid #c99b6c;border-radius:6px;padding:7px 10px;color:#754b32}
- .mobile-nav{display:none;background:#70452f;padding:9px;border-radius:8px;margin-bottom:10px;grid-template-columns:repeat(2,1fr);gap:5px}
- .mobile-nav.show{display:grid}.mobile-nav button{border:1px solid #c89b6e;background:#f4dfbc;color:#6b452f;padding:9px;border-radius:10px 4px 4px 10px;font-size:12px;text-align:left}
- .topline{font-size:10px;margin:5px 4px 9px}.book{border-width:5px;border-radius:8px 15px 15px 8px;min-height:calc(100vh - 80px)}
- .book-head{padding:21px 18px 18px}.book-head:after{right:12px;font-size:30px}
- .book-head h2{font-size:27px}.book-head p{font-size:12px}.search-row{gap:7px}.search{flex-basis:100%;max-width:none}
- .content{padding:18px 13px 22px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
- .card{padding:10px}.item-art{width:84px;height:82px;border-radius:16px}.item-art .fallback{font-size:38px}
- .card h4{font-size:14px}.card p{font-size:10px}.section-head h3{font-size:18px}
- .modal{padding:19px 14px;border-width:5px}
-}
-@media(max-width:350px){.grid{grid-template-columns:1fr}}
+:root{--wood:#75452f;--wood2:#9a6240;--wood3:#bd8960;--ink:#4b3024;--paper:#f4e2bf;--paper2:#ead0a6;--paper3:#d9b786;--cream:#fff3dc;--gold:#c99b55;--line:#b98250;--shadow:0 12px 30px #43281735}
+*{box-sizing:border-box}html{min-height:100%;background:#69432f}body{margin:0;min-height:100vh;color:var(--ink);font-family:"Noto Serif SC","Songti SC","Microsoft YaHei",serif;background:radial-gradient(ellipse at 18% 12%,#b68a61 0,#8b5c40 48%,#563725 100%);padding:22px 26px 35px}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background:repeating-linear-gradient(17deg,transparent 0 7px,#f4dfbd12 8px 9px),repeating-linear-gradient(93deg,transparent 0 11px,#301b1110 12px 13px);mix-blend-mode:soft-light}
+button,input{font:inherit}button{cursor:pointer}.site{max-width:1400px;margin:auto;position:relative;z-index:1}
+.site-header{display:flex;justify-content:flex-start;align-items:center;gap:24px;margin:0 10px 16px;color:#f5dfbd;min-height:112px}
+.top-brand{display:flex;align-items:center;flex:0 0 auto}.brand{display:flex;flex-direction:column;gap:8px;font:16px Georgia,serif;letter-spacing:2.8px}.brand b{font:bold 36px "Noto Serif SC",serif;letter-spacing:2.4px;line-height:1.35;text-shadow:0 2px 5px #3a2119a0}.brand span{font:15px Georgia,serif;letter-spacing:3.6px;color:#f0d6b2}
+.category-tabs{position:absolute;z-index:8;top:-78px;left:calc(50% + 20px);right:94px;display:flex;align-items:flex-start;justify-content:flex-start;gap:5px;min-width:0;overflow:visible}
+.category-tabs button{position:relative;flex:1 1 0;min-width:0;height:72px;padding:8px 3px 12px;border:1px solid #88532f;border-top:3px solid #d6a15f;border-radius:17px 17px 9px 9px;background:linear-gradient(100deg,#e9c995,#c9965f 52%,#e8c58e);color:#553522;font-size:13px;line-height:1.35;box-shadow:inset 0 2px 4px #fff8,0 4px 6px #3d241c55;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;white-space:nowrap}
+.category-tabs button:after{content:"";position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);width:18px;height:8px;background:#c9965f;clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 1px 0 #89542f)}
+.category-tabs button.active{background:linear-gradient(100deg,#fff0d2,#f2d8aa);border-top-color:#f4d08e;transform:translateY(0);height:72px;box-shadow:0 5px 12px #3d241c44,inset 0 2px 5px #fff}
+.category-tabs button span{font-size:12px}
+.favorite-bookmark{position:absolute;z-index:9;right:8px;top:-79px;width:68px;height:120px;border:1px solid #85502e;border-top:3px solid #e3b56f;border-radius:17px 17px 8px 8px;background:linear-gradient(100deg,#f0d5a4,#c9965f 55%,#e8c58e);color:#563522;box-shadow:inset 0 2px 4px #fff9,0 4px 7px #3d241c66;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:12px 3px 18px;gap:2px}
+.favorite-bookmark:after{content:"";position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);width:22px;height:11px;background:#c9965f;clip-path:polygon(0 0,100% 0,50% 100%)}
+.favorite-star{font-size:27px;line-height:1.1;color:#9b682e}.favorite-count{font:12px Georgia,serif;color:#70472d}.favorite-label{font-size:12px;writing-mode:horizontal-tb;letter-spacing:1px;margin-top:3px;font-weight:600}.favorite-count{font-size:11px;margin-top:2px}
+.book-shell{position:relative;border:9px ridge #a96f43;border-radius:9px 18px 18px 9px;padding:13px;background:linear-gradient(90deg,#6c402b,#a8754c 1.2%,#d2a574 2.3%,#8e5a39 3%,#b27a4d 97%,#70432d);box-shadow:0 20px 45px #2b180f70}
+.book{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr);min-height:620px;border:2px solid #b9895c;border-radius:5px 12px 12px 5px;overflow:hidden;background:#f4e3c3;box-shadow:inset 0 0 30px #8b5a3222}
+.book:before,.book:after{content:"";position:absolute;top:0;bottom:0;width:100%;pointer-events:none;z-index:1;opacity:.26;background:repeating-linear-gradient(0deg,transparent 0 8px,#a87a4a0d 9px 10px)}.book:before{left:0}.book:after{right:0}
+.page{position:relative;z-index:2;padding:27px 27px 24px;min-width:0;background:linear-gradient(100deg,#f8ebd0 0,#f1dfbd 100%)}.left-page{box-shadow:inset -10px 0 20px #8c5c3020}.right-page{background:linear-gradient(260deg,#f8ebd0 0,#f0ddba 100%);box-shadow:inset 10px 0 20px #8c5c3020;padding-top:105px}.spine{position:relative;z-index:4;background:linear-gradient(90deg,#93603e,#c39460 35%,#75462e 55%,#d2a475 80%,#805035);box-shadow:0 0 9px #50301d66}.spine:after{content:"";position:absolute;inset:0 7px;border-left:1px solid #f3d8ad66;border-right:1px solid #3b241a55}
+.page-heading{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid #c59a6a;padding-bottom:12px;margin-bottom:17px;gap:8px}.eyebrow{font:10px Georgia,serif;letter-spacing:2px;color:#a07852}.page-heading h1,.page-heading h2{font-size:23px;margin:5px 0 0;color:#65432d}.page-heading p{font-size:11px;color:#9a7958;margin:5px 0 0;line-height:1.6}.page-number{font:italic 13px Georgia,serif;color:#b38b5e;white-space:nowrap}
+.search{display:flex;align-items:center;gap:8px;background:#fff4df;border:1px solid #d0aa7b;border-radius:7px;padding:9px 11px;margin-bottom:15px;box-shadow:inset 0 2px 5px #8c5b3420}.search input{width:100%;border:0;outline:0;background:transparent;color:var(--ink);font-size:12px}.search input::placeholder{color:#a78a6b}
+.item-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.item-tile{position:relative;border:1px solid #c99c6b;border-radius:11px;background:linear-gradient(145deg,#fff1d6,#ecd6b1);padding:10px 7px 9px;text-align:center;color:inherit;box-shadow:0 3px 7px #66452a12;min-width:0;transition:.18s}.item-tile:before{content:"";position:absolute;inset:4px;border:1px solid #dfbd91;border-radius:8px;pointer-events:none}.item-tile:hover,.item-tile.active{transform:translateY(-2px);border-color:#9b633d;box-shadow:0 5px 13px #69452b25;background:#fff3dc}.item-tile.active:after{content:"✦";position:absolute;right:8px;top:5px;color:#ad783d}.tile-art{width:82px;height:82px;margin:0 auto 7px;display:grid;place-items:center;border:4px double #a8794d;border-radius:18px;background:linear-gradient(145deg,#f9edda,#e7c99d);box-shadow:inset 0 0 0 3px #fff5df,0 3px 6px #5d3a2025;overflow:hidden}.tile-art img{width:76%;height:76%;object-fit:contain;image-rendering:auto}.fallback{font:38px system-ui;filter:drop-shadow(0 2px 1px #8b603544)}.item-tile strong{display:block;font-size:13px;margin-bottom:3px}.item-tile small{display:block;font-size:10px;color:#977653;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.empty{grid-column:1/-1;text-align:center;padding:38px 12px;border:1px dashed #c99b6c;border-radius:10px;color:#987457;background:#f9e9cb;font-size:12px}
+.detail-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.detail-category{display:inline-block;padding:4px 10px;background:#e7d4ad;border:1px solid #c9a474;border-radius:12px;font-size:10px;color:#7b5638}.favorite{border:1px solid #c79a67;background:linear-gradient(#fff0d2,#e8cda4);color:#80532f;border-radius:9px;min-height:34px;padding:6px 12px;font-size:12px;white-space:nowrap;box-shadow:inset 0 1px 2px #fff8,0 2px 4px #6b45251c}.favorite.on{background:#e7c58d;color:#704222;border-color:#a97943}.hero-item{display:flex;align-items:center;gap:20px;padding:18px 0 16px;border-bottom:1px dashed #c9a474}.hero-art{width:132px;height:132px;flex:0 0 132px;border:5px double #a8794d;border-radius:24px;background:linear-gradient(145deg,#fff1d7,#e7c99d);box-shadow:inset 0 0 0 4px #fff5df,0 5px 12px #65432925;display:grid;place-items:center;overflow:hidden}.hero-art img{width:78%;height:78%;object-fit:contain}.hero-title-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.hero-copy h2{font-size:29px;margin:0 0 7px;color:#5d3b28}.hero-copy p{font-size:12px;line-height:1.8;color:#89684a;margin:0}.detail-block{margin-top:15px;padding:12px 14px;background:#f8ebd1;border:1px solid #d5b184;border-left:4px solid #a46c45;border-radius:5px}.detail-block h3{font-size:12px;color:#895938;margin:0 0 6px}.detail-block p{font-size:12px;line-height:1.85;color:#674b35;margin:0;white-space:pre-wrap}.detail-placeholder{height:100%;min-height:380px;display:grid;place-items:center;text-align:center;color:#a18563;font-size:13px;line-height:2}.detail-placeholder .book-icon{font-size:56px;opacity:.55}
+.page-controls{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;padding-top:13px;border-top:1px solid #c9a474}.page-controls button{border:1px solid #bd8d5c;background:linear-gradient(#fff0d2,#e8cda4);color:#71482f;border-radius:7px;padding:8px 13px;font-size:11px}.page-controls button:disabled{opacity:.4;cursor:not-allowed}.page-controls span{font:italic 11px Georgia,serif;color:#9a7958}
+.book-footer{display:flex;justify-content:space-between;align-items:center;color:#f1d7b2;font-size:10px;padding:10px 9px 0}.book-footer b{font-weight:normal;letter-spacing:1px}
+@media(max-width:1100px){.site-header{min-height:100px}.site{max-width:100%}.category-tabs{left:calc(50% + 14px);right:82px;gap:3px}.category-tabs button{font-size:11px}.category-tabs button span{font-size:10px}.favorite-bookmark{right:5px;width:62px}}
+@media(max-width:980px){body{padding:14px}.page{padding:22px 18px}.right-page{padding-top:100px}.item-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.book{min-height:620px}.category-tabs{left:calc(50% + 12px);right:72px}.category-tabs button{height:66px;padding:6px 1px 10px}.category-tabs button span{font-size:9px}.favorite-bookmark{height:108px;width:55px}}
+@media(max-width:680px){body{padding:8px}.site-header{margin:0 4px 10px;gap:9px;min-height:76px}.brand{gap:4px;font-size:10px;letter-spacing:1.5px}.brand b{font-size:21px;letter-spacing:1px}.brand span{font-size:10px;letter-spacing:2px}.book-shell{padding:6px;border-width:6px;margin-top:60px}.book{grid-template-columns:minmax(0,1fr) 9px minmax(0,1fr);min-height:610px}.page{padding:15px 10px}.right-page{padding-top:88px}.spine:after{inset:0 3px}.category-tabs{top:-60px;left:calc(50% + 9px);right:62px;gap:2px;overflow-x:auto;scrollbar-width:none}.category-tabs::-webkit-scrollbar{display:none}.category-tabs button{height:58px;min-width:49px;flex:0 0 49px;padding:6px 1px 12px;font-size:10px;border-radius:10px 10px 5px 5px}.category-tabs button span{font-size:8px}.category-tabs button.active{height:58px}.favorite-bookmark{top:-60px;right:2px;width:51px;height:88px;padding-top:7px;border-radius:10px 10px 5px 5px}.favorite-star{font-size:21px}.favorite-count{font-size:10px}.favorite-label{font-size:8px;letter-spacing:1px}.page-heading h1,.page-heading h2{font-size:17px}.page-heading p{font-size:9px}.eyebrow{font-size:8px}.page-number{font-size:10px}.search{padding:7px;margin-bottom:10px}.search input{font-size:10px}.item-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.item-tile{padding:7px 4px}.tile-art{width:58px;height:58px;border-radius:14px;border-width:3px}.fallback{font-size:27px}.item-tile strong{font-size:11px}.item-tile small{font-size:8px}.hero-item{display:block;text-align:center;padding:12px 0}.hero-art{width:90px;height:90px;margin:0 auto 10px;border-radius:18px}.favorite{font-size:9px;padding:5px 7px;min-height:29px}.hero-copy h2{font-size:20px}.hero-copy p{font-size:10px}.detail-block{padding:8px;margin-top:9px}.detail-block h3{font-size:10px}.detail-block p{font-size:9px;line-height:1.65}.detail-placeholder{min-height:320px;font-size:10px}.detail-placeholder .book-icon{font-size:36px}.page-controls{margin-top:10px;padding-top:9px}.page-controls button{padding:6px 7px;font-size:9px}.page-controls span{font-size:8px}.book-footer{font-size:8px}}
+@media(max-width:390px){.brand b{font-size:17px}.book{grid-template-columns:minmax(0,1fr) 7px minmax(0,1fr)}.page{padding:12px 7px}.right-page{padding-top:82px}.category-tabs{left:calc(50% + 7px);right:56px}.category-tabs button{min-width:43px;flex-basis:43px;height:54px;font-size:9px}.category-tabs button span{font-size:7px}.favorite-bookmark{width:47px}.favorite{font-size:8px;padding:4px 5px;min-height:26px}.hero-art{width:76px;height:76px}}
 </style>
 </head>
 <body>
-<div class="page">
-<aside class="sidebar">
- <div class="brand"><div class="brand-mark">🌿</div><h1>饥困荒野<br>冒险图鉴</h1><small>WILDERNESS FIELD BOOK</small></div>
- <section><div class="nav-title">✦ 图鉴目录 ✦</div><nav class="nav" id="sideNav">
-  <button class="active" data-cat="全部"><span>📖</span>全部资料</button>
-  <button data-cat="材料"><span>🌱</span>材料与植物</button><button data-cat="工具"><span>🪓</span>工具</button>
-  <button data-cat="食物"><span>🍓</span>食物料理</button><button data-cat="装备"><span>🛡️</span>装备</button>
-  <button data-cat="建筑"><span>🏡</span>建筑设施</button><button data-cat="生物"><span>🐾</span>生物图鉴</button>
- </nav></section>
- <section><div class="nav-title">✦ 私人收藏 ✦</div><nav class="nav"><button id="favNav"><span>⭐</span>我的收藏</button></nav></section>
- <div class="side-note">✿ 森林魔法手札<br>收集自然的馈赠，记录每一份荒野知识。<br><br>玩家自制资料项目 · 非官方</div>
-</aside>
-<main class="main">
- <div class="mobile-head"><strong>🌿 WILDERNESS FIELD BOOK</strong><button id="menuBtn">☰ 目录</button></div>
- <nav class="mobile-nav" id="mobileNav">
-  <button data-cat="全部">📖 全部资料</button><button data-cat="材料">🌱 材料与植物</button><button data-cat="工具">🪓 工具</button>
-  <button data-cat="食物">🍓 食物料理</button><button data-cat="装备">🛡️ 装备</button><button data-cat="建筑">🏡 建筑设施</button>
-  <button data-cat="生物">🐾 生物图鉴</button><button id="mobileFav">⭐ 我的收藏</button>
- </nav>
- <div class="topline">森林手札　›　图鉴目录　›　冒险者的记录</div>
- <div class="book">
-  <header class="book-head"><div class="kicker">✧ THE WILDERNESS FIELD BOOK ✧</div>
-   <h2>冒险图鉴</h2><p>翻开这本森林手札，记录荒野中的材料、植物、工具与生物。<br>让每一次探索，都留下值得珍藏的发现。</p>
-   <div class="search-row"><label class="search">⌕ <input id="search" placeholder="寻找物品、用途或获取方式…" autocomplete="off"></label>
-    <div class="stat"><b id="totalCount">0</b> 条记录</div><div class="stat"><b id="favCount">0</b> 个收藏</div></div>
-  </header>
-  <section class="content">
-   <div class="section-head"><div><h3 id="sectionTitle">✿ 荒野资料目录</h3><p>选择一项资料，查看详细记录与制作信息。</p></div></div>
-   <div class="tools"><div class="tabs"><button class="active" data-view="all">全部资料</button><button data-view="favorites">☆ 我的收藏</button></div><span class="count" id="resultLabel">正在读取资料…</span></div>
-   <div class="grid" id="grid" aria-live="polite"></div>
-   <div class="note">📜 <b>资料说明：</b>本图鉴为玩家自制项目，非官方。手游实测与官方资料优先；攻略、玩家社区及 Wiki 作为补充，并注明资料状态。图片优先使用游戏内原始物品图，不使用像素化重绘图。</div>
-  </section>
- </div>
- <footer class="footer">Wilderness Field Book · 饥困荒野玩家自制图鉴<br>游戏名称及相关美术资产归其各自权利人所有。</footer>
-</main>
-</div>
-<div class="backdrop" id="backdrop" role="dialog" aria-modal="true">
- <div class="modal"><button class="close" id="close">×</button><div class="modal-art" id="modalArt"></div>
- <h2 id="modalName"></h2><div class="meta" id="modalMeta"></div>
- <div class="detail"><h5>📖 物品介绍</h5><p id="modalDesc"></p></div>
- <div class="detail"><h5>🌿 获取方式</h5><p id="modalGet"></p></div>
- <div class="detail"><h5>🧪 制作配方 / 用途</h5><p id="modalRecipe"></p></div>
- <div class="detail"><h5>✎ 资料来源与备注</h5><p id="modalNote"></p></div>
- <div class="actions"><button class="primary" id="modalFav">☆ 加入收藏</button><button class="secondary" id="modalDone">合上手札</button></div>
+<div class="site">
+ <header class="site-header">
+  <div class="top-brand">
+   <div class="brand"><b>🌿 饥困荒野冒险图鉴</b><span>WILDERNESS FIELD BOOK</span></div>
+  </div>
+ </header>
+ <div class="book-shell">
+  <nav class="category-tabs" id="categoryTabs" aria-label="图鉴分类">
+   <button class="active" data-cat="全部">📖<span>全部</span></button>
+   <button data-cat="材料">🌱<span>材料</span></button>
+   <button data-cat="植物">🌿<span>植物</span></button>
+   <button data-cat="工具">🪓<span>工具</span></button>
+   <button data-cat="食物">🍓<span>食物料理</span></button>
+   <button data-cat="装备">🛡️<span>装备</span></button>
+   <button data-cat="建筑">🏡<span>建筑</span></button>
+   <button data-cat="生物">🐾<span>生物</span></button>
+  </nav>
+  <button class="favorite-bookmark" id="favoritesBtn" type="button" aria-label="查看收藏" title="收藏">
+   <span class="favorite-star">☆</span><span class="favorite-label">收藏</span><span class="favorite-count" id="favCount">(0)</span>
+  </button>
+  <div class="book">
+   <section class="page left-page">
+    <div class="page-heading"><div><div class="eyebrow">✧ FIELD INDEX ✧</div><h1 id="leftTitle">饥困荒野资料目录</h1><p id="leftSubtitle">选择一项记录，在右页阅读详情。</p></div><span class="page-number">No. 01</span></div>
+    <label class="search">⌕ <input id="search" placeholder="搜索名称、用途或获取方式…" autocomplete="off"></label>
+    <div class="item-grid" id="itemGrid" aria-live="polite"></div>
+    <div class="page-controls"><button id="prevItem">← 上一项</button><span id="listCount">0 条记录</span><button id="nextItem">下一项 →</button></div>
+   </section>
+   <div class="spine" aria-hidden="true"></div>
+   <section class="page right-page">
+    <div class="page-heading"><div><div class="eyebrow">✧ FIELD NOTES ✧</div><h2>探索记录</h2><p>获取线索、用途与制作资料</p></div><span class="page-number" id="detailPageNo">No. 01</span></div>
+    <div id="detailPanel"><div class="detail-placeholder"><div><div class="book-icon">📖</div>从左页选择一项物品<br>这里将展开它的荒野记录。</div></div></div>
+    <div class="page-controls"><button id="prevDetail">← 上一项</button><span id="detailCounter">尚未选择</span><button id="nextDetail">下一项 →</button></div>
+   </section>
+  </div>
+  <div class="book-footer"><b>✦ THE WILDERNESS FIELD BOOK ✦</b><span>玩家自制 · 非官方</span></div>
  </div>
 </div>
 <script>
-let items=[];const $=id=>document.getElementById(id);
-let category="全部",view="all",selected=null;
+let items=[];const $=id=>document.getElementById(id);let category="全部",favoritesOnly=false,selectedId=null,visibleItems=[];
 let favorites=new Set(JSON.parse(localStorage.getItem("wild-favs")||"[]"));
 function saveFav(){localStorage.setItem("wild-favs",JSON.stringify([...favorites]));}
-function itemImage(x,large=false){
- const box=document.createElement("div");box.className=large?"modal-art":"item-art";
- if(x.image_url||x.image){const img=document.createElement("img");img.src=x.image_url||x.image;img.alt=x.name;img.onerror=()=>{box.innerHTML='<span class="fallback">'+(x.icon||"📦")+'</span>';};box.appendChild(img);}
- else{const span=document.createElement("span");span.className="fallback";span.textContent=x.icon||"📦";box.appendChild(span);}
- return box;
-}
-function setCategory(cat){category=cat;view="all";document.querySelectorAll("[data-cat]").forEach(b=>b.classList.toggle("active",b.dataset.cat===cat));document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view==="all"));$("sectionTitle").textContent="✿ "+(cat==="全部"?"荒野资料目录":cat+"图鉴");$("mobileNav").classList.remove("show");render();}
-function render(){
- const q=$("search").value.trim().toLowerCase();
- const list=items.filter(x=>(category==="全部"||x.cat===category)&&(view==="all"||favorites.has(x.id))&&(!q||[x.name,x.cat,x.desc,x.get,x.recipe,x.note].join(" ").toLowerCase().includes(q)));
- $("grid").innerHTML="";
- if(!list.length){$("grid").innerHTML='<div class="empty">🍂 这页暂时没有记录。试试其他关键词或分类吧。</div>';}
- else list.forEach(x=>{
-  const card=document.createElement("article");card.className="card";card.tabIndex=0;card.dataset.id=x.id;
-  const top=document.createElement("div");top.className="cardtop";
-  const tag=document.createElement("span");tag.className="tag";tag.textContent=x.cat||"未分类";
-  const star=document.createElement("button");star.className="star"+(favorites.has(x.id)?" on":"");star.dataset.fav=x.id;star.textContent=favorites.has(x.id)?"★":"☆";star.setAttribute("aria-label","收藏"+x.name);
-  top.append(tag,star);card.append(top,itemImage(x));
-  const title=document.createElement("h4");title.textContent=x.name;
-  const desc=document.createElement("p");desc.textContent=x.desc||"暂无简介。";
-  const foot=document.createElement("div");foot.className="cardfoot";
-  const rarity=document.createElement("span");rarity.className="rarity";rarity.textContent=x.rarity||"未标注";
-  const more=document.createElement("span");more.className="more";more.textContent="翻阅记录 →";
-  foot.append(rarity,more);card.append(title,desc,foot);$("grid").append(card);
- });
- $("totalCount").textContent=items.length;$("favCount").textContent=favorites.size;$("resultLabel").textContent=`当前显示 ${list.length} 条`;
-}
-function openDetail(id){selected=items.find(x=>x.id===id);if(!selected)return;
- // Keep the original modal-art container in the DOM; replacing it removed the ID
- // before the next lookup and caused a null-reference error on card clicks.
- const art=itemImage(selected,true);$("modalArt").innerHTML=art.innerHTML;
- $("modalName").textContent=selected.name;$("modalMeta").textContent=(selected.cat||"未分类")+" · "+(selected.rarity||"未标注");
- $("modalDesc").textContent=selected.desc||"待补充";$("modalGet").textContent=selected.get||"待补充";
- $("modalRecipe").textContent=selected.recipe||"待补充";$("modalNote").textContent=selected.note||"待补充";
- updateModalFav();$("backdrop").classList.add("show");
-}
-function updateModalFav(){if(selected)$("modalFav").textContent=favorites.has(selected.id)?"★ 已收藏（点击取消）":"☆ 加入收藏";}
-$("grid").addEventListener("click",e=>{const f=e.target.closest("[data-fav]");if(f){const id=f.dataset.fav;favorites.has(id)?favorites.delete(id):favorites.add(id);saveFav();render();if(selected&&selected.id===id)updateModalFav();return;}const c=e.target.closest("[data-id]");if(c)openDetail(c.dataset.id);});
-$("grid").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches(".card")){e.preventDefault();openDetail(e.target.dataset.id);}});
+function imageNode(x,large=false){const box=document.createElement("div");box.className=large?"hero-art":"tile-art";if(x.image_url||x.image){const img=document.createElement("img");img.src=x.image_url||x.image;img.alt=x.name;img.onerror=()=>{box.innerHTML='<span class="fallback">'+(x.icon||"📦")+'</span>';};box.appendChild(img);}else{const span=document.createElement("span");span.className="fallback";span.textContent=x.icon||"📦";box.appendChild(span);}return box;}
+function setCategory(cat){category=cat;favoritesOnly=false;document.querySelectorAll("[data-cat]").forEach(b=>b.classList.toggle("active",b.dataset.cat===cat));$("favoritesBtn").classList.remove("active");render();}
+function setFavorites(){favoritesOnly=!favoritesOnly;category="全部";document.querySelectorAll("[data-cat]").forEach(b=>b.classList.toggle("active",b.dataset.cat==="全部"));$("favoritesBtn").classList.toggle("active",favoritesOnly);render();}
+function render(){const q=$("search").value.trim().toLowerCase();visibleItems=items.filter(x=>(category==="全部"||x.cat===category||category==="植物"&&x.cat==="材料"&&/草|树枝/.test(x.name))&&(!favoritesOnly||favorites.has(x.id))&&(!q||[x.name,x.cat,x.desc,x.get,x.recipe,x.note].join(" ").toLowerCase().includes(q)));const grid=$("itemGrid");grid.innerHTML="";if(!visibleItems.length){grid.innerHTML='<div class="empty">🍂 这一页暂时没有记录。<br>试试其他分类或关键词。</div>';selectedId=null;renderDetail();}else{visibleItems.forEach((x,i)=>{const b=document.createElement("button");b.type="button";b.className="item-tile"+(x.id===selectedId?" active":"");b.dataset.id=x.id;b.append(imageNode(x));const n=document.createElement("strong");n.textContent=x.name;const c=document.createElement("small");c.textContent=x.rarity||x.cat||"荒野记录";b.append(n,c);grid.append(b);});if(!visibleItems.some(x=>x.id===selectedId))selectedId=visibleItems[0].id;updateSelectedTile();renderDetail();}$("leftTitle").textContent=favoritesOnly?"我的收藏":category==="全部"?"饥困荒野资料目录":category+"图鉴目录";$("leftSubtitle").textContent=favoritesOnly?"收藏的物品都收录在这里。":"选择一项记录，在右页阅读详情。";$("listCount").textContent=visibleItems.length+" 条记录";$("favCount").textContent="("+favorites.size+")";}
+function updateSelectedTile(){document.querySelectorAll(".item-tile").forEach(b=>b.classList.toggle("active",b.dataset.id===selectedId));}
+function renderDetail(){const x=items.find(v=>v.id===selectedId);const panel=$("detailPanel");if(!x){panel.innerHTML='<div class="detail-placeholder"><div><div class="book-icon">📖</div>从左页选择一项物品<br>这里将展开它的荒野记录。</div></div>';$("detailCounter").textContent="尚未选择";$("detailPageNo").textContent="No. --";return;}panel.innerHTML="";const top=document.createElement("div");top.className="detail-top";const tag=document.createElement("span");tag.className="detail-category";tag.textContent=x.cat||"未分类";top.append(tag);panel.append(top);
+ const hero=document.createElement("div");hero.className="hero-item";hero.append(imageNode(x,true));const copy=document.createElement("div");copy.className="hero-copy";const titleRow=document.createElement("div");titleRow.className="hero-title-row";const h=document.createElement("h2");h.textContent=x.name;const star=document.createElement("button");star.className="favorite"+(favorites.has(x.id)?" on":"");star.textContent=(favorites.has(x.id)?"★":"☆")+" 收藏（"+favorites.size+"）";star.title="加入或取消收藏；括号内为收藏总数";star.addEventListener("click",()=>{favorites.has(x.id)?favorites.delete(x.id):favorites.add(x.id);saveFav();render();});titleRow.append(h,star);const p=document.createElement("p");p.textContent=x.desc||"暂无简介。";copy.append(titleRow,p);hero.append(copy);panel.append(hero);
+ const blocks=[["🌿 获取方式",x.get],["🧰 制作配方 / 用途",x.recipe],["✎ 资料来源与备注",x.note]];blocks.forEach(([title,value])=>{const d=document.createElement("section");d.className="detail-block";const hh=document.createElement("h3");hh.textContent=title;const pp=document.createElement("p");pp.textContent=value||"待补充";d.append(hh,pp);panel.append(d);});const idx=visibleItems.findIndex(v=>v.id===x.id);$("detailCounter").textContent=(idx+1)+" / "+visibleItems.length;$("detailPageNo").textContent="No. "+String(idx+1).padStart(2,"0");}
+function selectByOffset(delta){if(!visibleItems.length)return;let i=visibleItems.findIndex(x=>x.id===selectedId);i=(i+delta+visibleItems.length)%visibleItems.length;selectedId=visibleItems[i].id;updateSelectedTile();renderDetail();}
+$("itemGrid").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(!b)return;selectedId=b.dataset.id;updateSelectedTile();renderDetail();});
 document.querySelectorAll("[data-cat]").forEach(b=>b.addEventListener("click",()=>setCategory(b.dataset.cat)));
-document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{view=b.dataset.view;document.querySelectorAll("[data-view]").forEach(x=>x.classList.toggle("active",x===b));render();}));
-function showFavorites(){view="favorites";category="全部";$("sectionTitle").textContent="☆ 我的收藏";document.querySelectorAll("[data-view]").forEach(x=>x.classList.toggle("active",x.dataset.view==="favorites"));document.querySelectorAll("[data-cat]").forEach(x=>x.classList.toggle("active",x.dataset.cat==="全部"));$("mobileNav").classList.remove("show");render();}
-$("favNav").addEventListener("click",showFavorites);$("mobileFav").addEventListener("click",showFavorites);$("search").addEventListener("input",render);
-$("modalFav").addEventListener("click",()=>{if(!selected)return;favorites.has(selected.id)?favorites.delete(selected.id):favorites.add(selected.id);saveFav();render();updateModalFav();});
-function closeModal(){$("backdrop").classList.remove("show");}
-$("close").addEventListener("click",closeModal);$("modalDone").addEventListener("click",closeModal);$("backdrop").addEventListener("click",e=>{if(e.target===$("backdrop"))closeModal();});
-$("menuBtn").addEventListener("click",()=>$("mobileNav").classList.toggle("show"));document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
-async function loadMaterials(){try{const r=await fetch("./data/materials.json");if(!r.ok)throw new Error("HTTP "+r.status);const d=await r.json();items=Array.isArray(d)?d:[];render();}catch(e){console.error(e);$("resultLabel").textContent="读取失败";$("grid").innerHTML='<div class="empty">无法读取资料，请确认 data/materials.json 路径正确。</div>';}}
+$("favoritesBtn").addEventListener("click",setFavorites);$("search").addEventListener("input",render);
+["prevItem","prevDetail"].forEach(id=>$(id).addEventListener("click",()=>selectByOffset(-1)));["nextItem","nextDetail"].forEach(id=>$(id).addEventListener("click",()=>selectByOffset(1)));
+document.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")selectByOffset(-1);if(e.key==="ArrowRight")selectByOffset(1);});
+async function loadMaterials(){try{const r=await fetch("./data/materials.json");if(!r.ok)throw new Error("HTTP "+r.status);const d=await r.json();items=Array.isArray(d)?d:[];render();}catch(e){console.error(e);$("itemGrid").innerHTML='<div class="empty">无法读取资料。请确认 data/materials.json 与 index.html 同级；本地预览请使用 HTTP 服务器打开。</div>';}}
 loadMaterials();
 </script>
 </body></html>
